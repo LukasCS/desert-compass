@@ -1,0 +1,25 @@
+  {
+    slug: 'desert-compass',
+    row: 52,
+    skill: 'Kotlin',
+    name: 'Desert Compass',
+    tagline: 'The Sun\'s path and the brightest stars over any place and time, starting at Iquique.',
+    summary: [
+      'Pick a place and a time and the page draws the Sun\'s path across the day and the 1,630 brightest stars of the Yale Bright Star Catalogue as they stand over that place; drag the sky to look around. The astronomy is written in Kotlin from Meeus, Astronomical Algorithms, and compiled to WebAssembly, so it runs in the tab with no server.',
+      'The same Kotlin module runs on the JVM for the tests and is shared with an Android app whose compass and tilt sensors turn the view. The Android app and the Compose screen are written but not built yet, because Google\'s Maven repository could not be reached where it was made.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['Kotlin 2.4', 'Kotlin Multiplatform', 'Kotlin/Wasm', 'Compose', 'Android', 'Gradle'],
+    live: { url: 'https://lukascs.github.io/desert-compass/', label: 'Open the sky', embed: true },
+    checks: [
+      'The Sun\'s direction against Skyfield with the JPL DE421 ephemeris, every hour of 2025 to 2030 over Iquique: worst difference 0.010 degree over 52,584 moments (tools/prove.py).',
+      '15 of 15 unit tests, including the worked examples in Meeus and sunrise and sunset within 30 s of the ephemeris on 5 dates.',
+      '8 of 8 checks of the built page in headless Chromium: the Sun\'s altitude within 0.001 degree of the reference, 837 stars above the horizon, dragging turns the view by the expected angle. The APK, the phone sensors and the Compose web build are not run yet.',
+    ],
+    shots: [
+      { file: 'desert-compass-1', alt: 'Night over Iquique looking south, with the southern stars and their names.' },
+      { file: 'desert-compass-2', alt: 'The Sun setting in the west over Iquique, with its path and the hours marked.' },
+      { file: 'desert-compass-3', alt: 'The whole Sun path on the December solstice, passing almost overhead at noon.' },
+      { file: 'desert-compass-4', alt: 'A zoomed view of the night sky over Paranal Observatory.' },
+    ],
+  },
