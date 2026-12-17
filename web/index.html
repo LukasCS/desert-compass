@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desert Compass: the Sun's path and the bright stars from any place</title>
+<meta name="description" content="Drag to look around the sky over Iquique, Chile, or any place and time: the Sun's path for the day, rise and set times, and the 1,630 brightest stars. Kotlin compiled to WebAssembly, running in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-label="Sky view. Drag to look around, use the mouse wheel or the plus and minus keys to zoom."></canvas>
+<div id="panel">
+  <h1>Desert Compass</h1>
+  <p class="sub">Kotlin compiled to WebAssembly, running in this tab. Drag the sky to look around.</p>
+  <label>Place
+    <select id="place"></select>
+  </label>
+  <div class="row">
+    <label>Latitude <input id="lat" type="number" step="0.0001" min="-90" max="90"></label>
+    <label>Longitude <input id="lon" type="number" step="0.0001" min="-180" max="180"></label>
+  </div>
+  <div class="row">
+    <label>Date <input id="date" type="date"></label>
+    <label>Clock <select id="tz"></select></label>
+  </div>
+  <label>Local time <span id="clock"></span>
+    <input id="time" type="range" min="0" max="1439" step="1">
+  </label>
+  <div class="row buttons">
+    <button id="now" type="button">Now</button>
+    <button id="play" type="button">Play</button>
+    <button id="south" type="button">Look south</button>
+    <button id="north" type="button">Look north</button>
+  </div>
+  <dl id="facts"></dl>
+  <p class="note">Sun from Meeus, <i>Astronomical Algorithms</i> (ch. 12, 13, 22, 25); stars from the Yale Bright Star Catalogue, 5th ed. (public domain), magnitude 5.0 and brighter. Stars are drawn faintly in daylight.</p>
+</div>
+<output id="state" hidden></output>
+<noscript>This page needs JavaScript and WebAssembly.</noscript>
+<script type="module">
+  // The Kotlin program starts itself when its module loads (see app/src/wasmJsMain/kotlin).
+  import('./desertcompass.mjs').catch((e) => {
+    document.getElementById('state').textContent = JSON.stringify({ ready: false, error: String(e) });
+    document.body.insertAdjacentHTML('beforeend', '<p class="error">This browser could not start the WebAssembly program: ' + String(e) + '</p>');
+  });
+</script>
+</body>
+</html>
