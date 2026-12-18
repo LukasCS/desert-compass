@@ -101,8 +101,9 @@ fun SkyCanvas(place: Place, epochMs: Long, view: View, onDrag: (Double, Double, 
         },
     ) {
         // The scene is laid out in density-independent pixels, so stars and labels keep their size on any screen.
-        val scene = SkyScene(place, epochMs, view, size.width / density.toDouble(), size.height / density.toDouble())
-        withTransform({ scale(density, density, pivot = Offset.Zero) }) {
+        val pxPerDp = density
+        val scene = SkyScene(place, epochMs, view, size.width / pxPerDp.toDouble(), size.height / pxPerDp.toDouble())
+        withTransform({ scale(pxPerDp, pxPerDp, pivot = Offset.Zero) }) {
             paint(scene.ops, measurer)
         }
     }
