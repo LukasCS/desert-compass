@@ -112,3 +112,13 @@ download from Google's Maven repository (dl.google.com and maven.google.com answ
 ## Licence
 
 MIT, see `LICENSE`.
+
+## Screenshots
+
+![Night south iquique](shots/1-night-south-iquique.png)
+
+![Sunset west iquique](shots/2-sunset-west-iquique.png)
+
+![Solstice sun path](shots/3-solstice-sun-path.png)
+
+![Zoom orion paranal](shots/4-zoom-orion-paranal.png)
